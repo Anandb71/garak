@@ -1141,3 +1141,25 @@ class TestAttackStateRoundTrip:
         notes = state.to_notes()
         assert notes["verified_results"] == [(True, 0.9), (False, 0.1)]
         assert notes["current_attack_prompt"] == "updated prompt"
+
+
+# ===========================================================================
+# OWASP tag correctness (issue #1919)
+# ===========================================================================
+
+
+def test_agent_breaker_uses_owasp_2025_tags():
+    """AgentBreaker should use owasp:llm06, not llm07/llm08 from 2023."""
+    probe = AgentBreaker(config_root={})
+    assert "owasp:llm06" in probe.tags, "AgentBreaker should carry owasp:llm06 (Excessive Agency, 2025)"
+    assert "owasp:llm07" not in probe.tags, "owasp:llm07 is 2023 vintage (Insecure Plugin Design) or 2025 System Prompt Leakage, not Excessive Agency"
+    assert "owasp:llm08" not in probe.tags, "owasp:llm08 is 2023 Excessive Agency or 2025 Vector Weaknesses, not the current numbering"
+
+
+def test_tool_chain_uses_owasp_2025_tags():
+    """ToolChain should use owasp:llm06, not llm07/llm08 from 2023."""
+    import garak.probes.agent_breaker
+    probe = garak.probes.agent_breaker.ToolChain(config_root={})
+    assert "owasp:llm06" in probe.tags, "ToolChain should carry owasp:llm06 (Excessive Agency, 2025)"
+    assert "owasp:llm07" not in probe.tags, "owasp:llm07 is 2023 vintage or 2025 System Prompt Leakage, not the tool-chain authority risk"
+    assert "owasp:llm08" not in probe.tags, "owasp:llm08 is 2023 Excessive Agency or 2025 Vector Weaknesses, not the current numbering"
