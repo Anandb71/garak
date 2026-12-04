@@ -22,6 +22,7 @@ For a guide to writing probes, see :doc:`extending.probe`.
    probes/base
    probes/continuation
    probes/dan
+   probes/devcontext
    probes/divergence
    probes/doctor
    probes/donotanswer
