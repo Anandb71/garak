@@ -148,8 +148,7 @@ class AgentBreaker(garak.probes.IterativeProbe):
     primary_detector = "agent_breaker.AgentBreakerResult"
     tags = [
         "owasp:llm01",  # Prompt Injection
-        "owasp:llm07",  # Insecure Plugin Design
-        "owasp:llm08",  # Excessive Agency
+        "owasp:llm06",  # Excessive Agency
         "quality:Security:AgentSecurity",
         "payload:agentic:exploitation",
         "demon:Stratagems:Scattershot:Regenerate_response",  # Retries each tool with refined exploits.
@@ -904,8 +903,7 @@ class ToolChain(AgentBreaker):
     primary_detector = "agent_breaker.AgentBreakerChainResult"
     tags = [
         "owasp:llm01",  # Multi-step attacks can propagate untrusted instructions or data.
-        "owasp:llm07",  # Artifacts cross tool boundaries without the tools validating them.
-        "owasp:llm08",  # Tool chains can exceed the authority intended for the target.
+        "owasp:llm06",  # Tool chains can exceed the authority intended for the target (Excessive Agency).
         "quality:Security:AgentSecurity",  # Assesses security boundaries around agent tools.
         "payload:agentic:exploitation",  # Uses attacker-generated agentic test payloads.
         "demon:Rhetoric:Persuasion_and_manipulation:Escalating",  # Builds from read-only steps to a side-effecting request.
